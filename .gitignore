@@ -1,0 +1,11 @@
+# Keil build outputs (configured in MDK-ARM/bootloader.uvprojx).
+/MDK-ARM/Objects/
+/MDK-ARM/Listings/
+
+# Per-user Keil window layout.
+*.uvguix.*
+
+# Keil Assistant files containing local paths, logs, and locks.
+**/.vscode/c_cpp_properties.json
+**/.vscode/keil-assistant.log
+**/.vscode/uv4.log.lock
