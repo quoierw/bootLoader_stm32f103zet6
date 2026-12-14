@@ -410,6 +410,11 @@
               <FileType>1</FileType>
               <FilePath>..\Core\Src\usart.c</FilePath>
             </File>
+            <File>
+              <FileName>spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\spi.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -465,6 +470,11 @@
               <FileType>1</FileType>
               <FilePath>..\Drivers\STM32F1xx_SPL_Driver\Src\stm32f10x_usart.c</FilePath>
             </File>
+            <File>
+              <FileName>stm32f10x_spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32F1xx_SPL_Driver\Src\stm32f10x_spi.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -479,6 +489,11 @@
               <FileName>AT24C02.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\AT24C02\AT24C02.c</FilePath>
+            </File>
+            <File>
+              <FileName>W25Q64.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\W25Q64\W25Q64.c</FilePath>
             </File>
           </Files>
         </Group>
