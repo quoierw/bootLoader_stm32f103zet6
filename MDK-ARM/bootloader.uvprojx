@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>STM32F10X_HD,USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\Core\Inc;..\Drivers\STM32F1xx_SPL_Driver\Inc;..\Drivers\CMSIS;..\User\System</IncludePath>
+              <IncludePath>..\Core\Inc;..\Drivers\STM32F1xx_SPL_Driver\Inc;..\Drivers\CMSIS;..\User\System;..\BSP\IIC</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -464,6 +464,21 @@
               <FileName>stm32f10x_usart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Drivers\STM32F1xx_SPL_Driver\Src\stm32f10x_usart.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Drivers/User/BSP</GroupName>
+          <Files>
+            <File>
+              <FileName>iic_software.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\IIC\iic_software.c</FilePath>
+            </File>
+            <File>
+              <FileName>AT24C02.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\AT24C02\AT24C02.c</FilePath>
             </File>
           </Files>
         </Group>
