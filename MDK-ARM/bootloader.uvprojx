@@ -415,6 +415,11 @@
               <FileType>1</FileType>
               <FilePath>..\Core\Src\spi.c</FilePath>
             </File>
+            <File>
+              <FileName>flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\flash.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -474,6 +479,11 @@
               <FileName>stm32f10x_spi.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Drivers\STM32F1xx_SPL_Driver\Src\stm32f10x_spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32f10x_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\STM32F1xx_SPL_Driver\Src\stm32f10x_flash.c</FilePath>
             </File>
           </Files>
         </Group>
