@@ -86,7 +86,7 @@ int printfu1(char *format, ...)
         while(USART_GetFlagStatus(USART1, USART_FLAG_TXE) == 0);
         USART_SendData(USART1, stringbuff[i]);
     }
-    while(USART_GetFlagStatus(USART1, USART_FLAG_TXE) == 0);
+    while(USART_GetFlagStatus(USART1, USART_FLAG_TC) == 0);
     return ret;
 }
 

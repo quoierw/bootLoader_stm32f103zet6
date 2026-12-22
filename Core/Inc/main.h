@@ -16,16 +16,28 @@
 #define STM32_B_PAGE_STARTADD   0X08000000
 #define STM32_B_PAGE_NUM        20
 
+#define STM32_A_START_PAGE_NUM        20
 #define STM32_A_PAGE_NUM        STM32_PAGE_NUM - STM32_B_PAGE_NUM
 #define STM32_A_PAGE_STARTADD   STM32_B_PAGE_STARTADD + STM32_B_PAGE_NUM * STM32_PAGE_SIZE
 #define OTA_FLAG 0x55AA55AA
+#define OTA_UPDATE_FLAG 0x00000001
 
 typedef struct 
 {
     uint32_t flag;
+    uint32_t Firm_num[11];
 }OTAInfo_TypeDef;
 
+typedef struct 
+{
+    uint8_t arry[2048];
+    uint8_t W25Q64_blockNB;
+}UpdateDat_Typedef;
+
 extern OTAInfo_TypeDef ota_instacne;
+extern UpdateDat_Typedef updata_instance;
+extern uint32_t bootloaderflag;
+
 #define SIZEOFOTAINFO   sizeof(OTAInfo_TypeDef)
 
 #endif

@@ -13,6 +13,8 @@ void AT24C02_ReadByte(uint8_t reg, uint16_t datalen, uint8_t* data);
 
 void AT24C02_BufferWrite(uint8_t reg, uint16_t numToWrite, uint8_t* data);
 
-void AT24C02_ReadInfo(void);
+void AT24C02_ReadOTAInfo(void);
+
+void AT24C02_WriteOTAInfo(void);
 
 #endif

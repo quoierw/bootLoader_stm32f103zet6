@@ -152,25 +152,25 @@
         <Bp>
           <Number>0</Number>
           <Type>0</Type>
-          <LineNumber>11</LineNumber>
+          <LineNumber>158</LineNumber>
           <EnabledFlag>1</EnabledFlag>
-          <Address>134226624</Address>
+          <Address>134224182</Address>
           <ByteObject>0</ByteObject>
           <HtxType>0</HtxType>
           <ManyObjects>0</ManyObjects>
           <SizeOfObject>0</SizeOfObject>
           <BreakByAccess>0</BreakByAccess>
           <BreakIfRCount>1</BreakIfRCount>
-          <Filename>..\Core\Src\main.c</Filename>
+          <Filename>..\BSP\AT24C02\AT24C02.c</Filename>
           <ExecCommand></ExecCommand>
-          <Expression>\\bootloader\../Core/Src/main.c\11</Expression>
+          <Expression>\\bootloader\../BSP/AT24C02/AT24C02.c\158</Expression>
         </Bp>
         <Bp>
           <Number>1</Number>
           <Type>0</Type>
-          <LineNumber>17</LineNumber>
+          <LineNumber>21</LineNumber>
           <EnabledFlag>1</EnabledFlag>
-          <Address>134226636</Address>
+          <Address>134226742</Address>
           <ByteObject>0</ByteObject>
           <HtxType>0</HtxType>
           <ManyObjects>0</ManyObjects>
@@ -179,7 +179,7 @@
           <BreakIfRCount>1</BreakIfRCount>
           <Filename>..\Core\Src\main.c</Filename>
           <ExecCommand></ExecCommand>
-          <Expression>\\bootloader\../Core/Src/main.c\17</Expression>
+          <Expression>\\bootloader\../Core/Src/main.c\21</Expression>
         </Bp>
       </Breakpoint>
       <WatchWindow1>
@@ -191,7 +191,7 @@
         <Ww>
           <count>1</count>
           <WinNumber>1</WinNumber>
-          <ItemText>ota_instacne</ItemText>
+          <ItemText>ota_instacne,0x10</ItemText>
         </Ww>
       </WatchWindow1>
       <WatchWindow2>
@@ -376,7 +376,7 @@
       <GroupNumber>4</GroupNumber>
       <FileNumber>8</FileNumber>
       <FileType>1</FileType>
-      <tvExp>1</tvExp>
+      <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
       <PathWithFileName>..\Drivers\CMSIS\system_stm32f10x.c</PathWithFileName>
@@ -408,7 +408,7 @@
       <GroupNumber>5</GroupNumber>
       <FileNumber>10</FileNumber>
       <FileType>1</FileType>
-      <tvExp>1</tvExp>
+      <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
       <PathWithFileName>..\Drivers\STM32F1xx_SPL_Driver\Src\misc.c</PathWithFileName>
