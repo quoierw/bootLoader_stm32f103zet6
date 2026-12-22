@@ -505,6 +505,11 @@
               <FileType>1</FileType>
               <FilePath>..\BSP\W25Q64\W25Q64.c</FilePath>
             </File>
+            <File>
+              <FileName>bootloader.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\BootLoader\bootloader.c</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

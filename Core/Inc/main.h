@@ -1,0 +1,31 @@
+#ifndef __MAIN_H
+#define __MAIN_H
+
+#include "stm32f10x.h"
+#include "usart.h"
+#include "string.h"
+#include "../../BSP/W25Q64/W25Q64.h"
+#include "../../BSP/BootLoader/bootloader.h"
+#include "../../BSP/AT24C02/AT24C02.h"
+#include "delay.h"
+#include "flash.h"
+
+#define STM32_PAGE_NUM 256
+#define STM32_PAGE_SIZE 2048
+
+#define STM32_B_PAGE_STARTADD   0X08000000
+#define STM32_B_PAGE_NUM        20
+
+#define STM32_A_PAGE_NUM        STM32_PAGE_NUM - STM32_B_PAGE_NUM
+#define STM32_A_PAGE_STARTADD   STM32_B_PAGE_STARTADD + STM32_B_PAGE_NUM * STM32_PAGE_SIZE
+#define OTA_FLAG 0x55AA55AA
+
+typedef struct 
+{
+    uint32_t flag;
+}OTAInfo_TypeDef;
+
+extern OTAInfo_TypeDef ota_instacne;
+#define SIZEOFOTAINFO   sizeof(OTAInfo_TypeDef)
+
+#endif

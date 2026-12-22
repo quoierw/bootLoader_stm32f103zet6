@@ -15,7 +15,6 @@ void AT24C02_WriteByte(uint8_t reg, uint8_t data)
     IIC_recAck();
     IIC_WriteByte(data);
     IIC_recAck();
-
     IIC_Stop();
 
 }
@@ -151,4 +150,10 @@ void AT24C02_ReadByte(uint8_t reg, uint16_t datalen, uint8_t* data)
             IIC_sendAck(1);
     }
     IIC_Stop();
+}
+
+void AT24C02_ReadInfo(void)
+{
+    memset(&ota_instacne, 0, SIZEOFOTAINFO);
+    AT24C02_ReadByte(0, SIZEOFOTAINFO, (uint8_t *)&ota_instacne);
 }
