@@ -5,4 +5,6 @@ typedef void (*load_typedef)(void);
 
 void branch_info(void);
 
+void bootloader_switch(uint8_t *data, uint16_t len);
+
 #endif

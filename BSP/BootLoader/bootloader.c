@@ -20,11 +20,9 @@ void branch_info(void)
             load(STM32_A_PAGE_STARTADD);
         }
     }
-    else
-    {
-		printfu1("进入bootloader命令行\r\n");
-        bootloader_cmdInfo();
-    }
+    printfu1("进入bootloader命令行\r\n");
+    bootloader_cmdInfo();
+    
 }   
 
 uint8_t bootloader_infer(uint8_t xms)
@@ -62,6 +60,26 @@ void bootloader_cmdInfo(void)
     printfu1("[7]重启\r\n");
 }
 
+void bootloader_switch(uint8_t *data, uint16_t datalen)
+{
+    if((1 == datalen) && '1' == data[0]){
+        
+        STM32_EraseFlash(STM32_A_START_PAGE_NUM, STM32_A_PAGE_NUM);
+        printfu1("成功擦除A区\r\n");
+    }
+    else if((1 == datalen) && '7' == data[0]){
+        printfu1("正在重启\r\n");
+		RCC->CSR |= (1U << 24);  // 清除此前的复位标志
+		__DSB();
+        NVIC_SystemReset(); 
+    }
+    else
+    {
+        
+    }
+
+}
+
 
 __asm void MSR_SP(uint32_t x)
 {
@@ -76,6 +94,11 @@ void load(uint32_t addr)
         MSR_SP(*((uint32_t *)addr));
         ResetHandler = (load_typedef)(*(uint32_t *)(addr + 4UL));
         ResetHandler();
+    }
+    else
+    {
+        printfu1("ota switch to A Sector failed \r\n");
+
     }
 }
 

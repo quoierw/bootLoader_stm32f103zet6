@@ -16,6 +16,18 @@ int main(void)
     
 	while(1)
 	{
+        if(ring.in != ring.out)
+        {
+            bootloader_switch(ring.out->start, ring.out->end - ring.out->start + 1);
+			ring.out++;
+			if(ring.out == ring.end)
+			{
+				ring.out = &ring.buffer[0];
+			}
+        }
+
+
+
         if(bootloaderflag & OTA_UPDATE_FLAG)
         {
             printfu1("datalen = %d \r\n", ota_instacne.Firm_num[i]);
@@ -37,7 +49,7 @@ int main(void)
                     ota_instacne.flag = 0;
                     AT24C02_WriteOTAInfo();
                 }
-                NVIC_SystemReset(); 
+                NVIC_SystemReset();
             }
             else
             {
