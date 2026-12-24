@@ -3,6 +3,8 @@
 uint8_t rx_buffer[RX_BUFFER_NUMBER];
 ring_TypDef ring;
 char stringbuff[RX_BUFFER_NUMBER];
+
+
 void usart_init(uint32_t baudRate)
 {
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);

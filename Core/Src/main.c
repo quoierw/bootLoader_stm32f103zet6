@@ -10,16 +10,15 @@ int main(void)
     W25Q64_Init();
 	uint32_t i = 0;
 
-    printfu1("start\r\n");
+    AT24C02_ReadOTAInfo();
 
     branch_info();
     
-	printfu1("\r\n");
 	while(1)
 	{
         if(bootloaderflag & OTA_UPDATE_FLAG)
         {
-            printfu1("接受数据大小为%d \r\n", ota_instacne.Firm_num[i]);
+            printfu1("datalen = %d \r\n", ota_instacne.Firm_num[i]);
             if(ota_instacne.Firm_num[updata_instance.W25Q64_blockNB] % 4 == 0)
             {
                 STM32_EraseFlash(STM32_A_START_PAGE_NUM, STM32_A_PAGE_NUM);
@@ -42,11 +41,10 @@ int main(void)
             }
             else
             {
-                printfu1("接受数据错误\r\n");
+                printfu1("data error \r\n");
                 bootloaderflag &= ~OTA_UPDATE_FLAG;
             }
         }
 
 	}
-	
 }
