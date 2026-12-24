@@ -3,6 +3,9 @@ uint32_t bootloaderflag;
 OTAInfo_TypeDef ota_instacne;
 UpdateDat_Typedef updata_instance;
 uint8_t recArray[256];
+
+uint8_t arry[5] = {0x02, 0x02, 0x03, 0x04, 0x05};
+
 int main(void)
 {
 	usart_init(921600);
@@ -11,7 +14,7 @@ int main(void)
 	uint32_t i = 0;
 
     AT24C02_ReadOTAInfo();
-
+    
     branch_info();
     
 	while(1)
@@ -25,7 +28,19 @@ int main(void)
 				ring.out = &ring.buffer[0];
 			}
         }
-
+        if(bootloaderflag & OTA_XMODEC_FLAG)
+        {
+            updata_instance.xmode_timeout++;
+            if(updata_instance.xmode_timeout >= 10)
+            {
+                printfu1("C");
+                updata_instance.xmode_timeout = 0;
+            }
+            else
+            {
+                delay_ms(100);
+            }
+        }
 
 
         if(bootloaderflag & OTA_UPDATE_FLAG)

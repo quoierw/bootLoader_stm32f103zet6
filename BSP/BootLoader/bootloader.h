@@ -7,4 +7,6 @@ void branch_info(void);
 
 void bootloader_switch(uint8_t *data, uint16_t len);
 
+uint16_t xmodeCRC(uint8_t *data, uint16_t datalen);
+
 #endif

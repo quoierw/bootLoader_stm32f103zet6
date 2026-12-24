@@ -21,6 +21,9 @@
 #define STM32_A_PAGE_STARTADD   STM32_B_PAGE_STARTADD + STM32_B_PAGE_NUM * STM32_PAGE_SIZE
 #define OTA_FLAG 0x12345678
 #define OTA_UPDATE_FLAG 0x00000001
+#define OTA_XMODEC_FLAG 0x00000002
+#define OTA_XMODED_FLAG 0x00000004
+
 
 typedef struct 
 {
@@ -31,7 +34,9 @@ typedef struct
 typedef struct 
 {
     uint8_t arry[2048];
-    uint8_t W25Q64_blockNB;
+    uint32_t W25Q64_blockNB;
+    uint32_t xmode_timeout;
+    uint32_t xmode_number;
 }UpdateDat_Typedef;
 
 extern OTAInfo_TypeDef ota_instacne;

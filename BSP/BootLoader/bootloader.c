@@ -3,6 +3,7 @@
 load_typedef ResetHandler;
 void load(uint32_t addr);
 uint8_t bootloader_infer(uint8_t xms);
+void bootloader_cmdInfo(void);
 
 void branch_info(void)
 {
@@ -62,22 +63,64 @@ void bootloader_cmdInfo(void)
 
 void bootloader_switch(uint8_t *data, uint16_t datalen)
 {
-    if((1 == datalen) && '1' == data[0]){
-        
-        STM32_EraseFlash(STM32_A_START_PAGE_NUM, STM32_A_PAGE_NUM);
-        printfu1("成功擦除A区\r\n");
+    uint16_t i = 0;
+    if(0 == bootloaderflag){
+        if((1 == datalen) && '1' == data[0]){
+            printfu1("正在擦除A区\r\n");
+            STM32_EraseFlash(STM32_A_START_PAGE_NUM, STM32_A_PAGE_NUM);
+            printfu1("成功擦除A区\r\n");
+        }
+        else if((1 == datalen) && '2' == data[0]){
+            bootloaderflag |= OTA_XMODEC_FLAG | OTA_XMODED_FLAG;
+            updata_instance.xmode_timeout = 0;
+            updata_instance.xmode_number = 0;
+            printfu1("串口IAP清除A区程序\r\n");
+            STM32_EraseFlash(STM32_A_START_PAGE_NUM, STM32_A_PAGE_NUM);
+            printfu1("请通过Xmodem协议,串口IAP下载A区程序,请使用bin格式文件\r\n");
+        }
+        else if((1 == datalen) && '7' == data[0]){
+            printfu1("正在重启\r\n");
+            NVIC_SystemReset(); 
+        }
+        else{
+        }
     }
-    else if((1 == datalen) && '7' == data[0]){
-        printfu1("正在重启\r\n");
-		RCC->CSR |= (1U << 24);  // 清除此前的复位标志
-		__DSB();
-        NVIC_SystemReset(); 
-    }
-    else
+    else if(bootloaderflag & OTA_XMODED_FLAG)
     {
-        
+        if(133 == datalen && 0x01 == data[0])
+        {
+            bootloaderflag &= ~OTA_XMODEC_FLAG;
+            if(((uint16_t)data[131] << 8 | data[132]) == xmodeCRC(&data[3], 128))
+            {
+                updata_instance.xmode_number++;
+                memcpy(&updata_instance.arry[((updata_instance.xmode_number - 1) % (STM32_PAGE_SIZE / 128)) * 128], &data[3], 128);
+                if((updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) == 0)
+                {
+                    STM32_WriteFlash(STM32_A_PAGE_STARTADD + (updata_instance.xmode_number / (STM32_PAGE_SIZE / 128) - 1) * 2048, (uint32_t *)updata_instance.arry, STM32_PAGE_SIZE);
+                }
+                printfu1("\x06");
+            }
+            else
+            {
+                printfu1("\x15");
+            }
+        }
+        else if(1 == datalen && 0x04 == data[0])
+        {
+            printfu1("\x06");
+            if((updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) != 0)
+            {
+                STM32_WriteFlash(STM32_A_PAGE_STARTADD + ((updata_instance.xmode_number / (STM32_PAGE_SIZE / 128))) * 2048, (uint32_t *)updata_instance.arry, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128);
+            }
+            bootloaderflag &= ~OTA_XMODED_FLAG;
+            printfu1("正在重启\r\n");
+            NVIC_SystemReset(); 
+        }
+        else
+        {
+            return;
+        }
     }
-
 }
 
 
@@ -102,3 +145,27 @@ void load(uint32_t addr)
     }
 }
 
+
+uint16_t xmodeCRC(uint8_t *data, uint16_t datalen)
+{
+    uint16_t crc = 0;
+    uint16_t poly = 0x1021;
+    uint16_t i = 0;
+    uint16_t j = 0;
+    for(i = 0; i < datalen; i++)
+    {
+        crc = (data[i] << 8) ^ crc;
+        for(j = 0; j < 8; j++)
+        {
+            if(crc & 0x8000)
+            {
+                crc = (crc << 1) ^ poly;
+            }
+            else
+            {
+                crc <<= 1;
+            }
+        }
+    }
+    return crc;
+}
