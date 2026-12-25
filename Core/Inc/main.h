@@ -23,12 +23,14 @@
 #define OTA_UPDATE_FLAG 0x00000001
 #define OTA_XMODEC_FLAG 0x00000002
 #define OTA_XMODED_FLAG 0x00000004
+#define OTA_VERSION_SET_FLAG 0x00000008
 
 
 typedef struct 
 {
     uint32_t flag;
     uint32_t Firm_num[11];
+    uint8_t OTA_Version[32];
 }OTAInfo_TypeDef;
 
 typedef struct 
