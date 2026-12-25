@@ -13,8 +13,6 @@ int main(void)
     W25Q64_Init();
 	uint32_t i = 0;
 
-    AT24C02_ReadOTAInfo();
-    
     branch_info();
     
 	while(1)
@@ -45,7 +43,7 @@ int main(void)
 
         if(bootloaderflag & OTA_UPDATE_FLAG)
         {
-            printfu1("datalen = %d \r\n", ota_instacne.Firm_num[i]);
+            printfu1("W25Q64blockNB = %d, datalen = %d \r\n", updata_instance.W25Q64_blockNB, ota_instacne.Firm_num[updata_instance.W25Q64_blockNB]);
             if(ota_instacne.Firm_num[updata_instance.W25Q64_blockNB] % 4 == 0)
             {
                 STM32_EraseFlash(STM32_A_START_PAGE_NUM, STM32_A_PAGE_NUM);
@@ -68,7 +66,7 @@ int main(void)
             }
             else
             {
-                printfu1("data error \r\n");
+                printfu1("data len error \r\n");
                 bootloaderflag &= ~OTA_UPDATE_FLAG;
             }
         }

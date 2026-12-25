@@ -7,6 +7,7 @@ void bootloader_cmdInfo(void);
 
 void branch_info(void)
 {
+    AT24C02_ReadOTAInfo();
     if(bootloader_infer(20) == 1)
     {
         if(ota_instacne.flag == OTA_FLAG)
@@ -57,7 +58,7 @@ void bootloader_cmdInfo(void)
     printfu1("[3]设置OTA版本号\r\n");
     printfu1("[4]查询OTA版本号\r\n");
     printfu1("[5]向外部FLASH下载程序\r\n");
-    printfu1("[6]使用外部flash内程序\r\n");
+    printfu1("[6]烧录flash程序到A区\r\n");
     printfu1("[7]重启\r\n");
 }
 
@@ -92,6 +93,14 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
             printfu1("\r\n进入bootloader命令行\r\n");
             bootloader_cmdInfo();
         }
+        else if((1 == datalen) && '5' == data[0]){
+            bootloaderflag |= OTA_FLASH_FLAG;
+            printfu1("向外部FLASH下载程序,输入需要使用的块编号(1-9):\r\n");
+        }
+        else if((1 == datalen) && '6' == data[0]){
+            printfu1("烧录flash程序到A区,输入需要使用的块编号(1-9):\r\n");
+            bootloaderflag |= OTA_FLASH_PROGRAMMING_FLAG;
+        }
         else if((1 == datalen) && '7' == data[0]){
             printfu1("正在重启\r\n");
             NVIC_SystemReset();
@@ -111,7 +120,17 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
                 memcpy(&updata_instance.arry[((updata_instance.xmode_number - 1) % (STM32_PAGE_SIZE / 128)) * 128], &data[3], 128);
                 if((updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) == 0)
                 {
-                    STM32_WriteFlash(STM32_A_PAGE_STARTADD + (updata_instance.xmode_number / (STM32_PAGE_SIZE / 128) - 1) * 2048, (uint32_t *)updata_instance.arry, STM32_PAGE_SIZE);
+                    if(bootloaderflag & OTA_FLASH_XMODEC_FLAG)
+                    {
+                        for(i = 0; i < STM32_PAGE_SIZE / 256; i++)
+                        {
+                            W25Q64_PageProgram(&updata_instance.arry[i * 256], 256,  (((updata_instance.xmode_number / (STM32_PAGE_SIZE / 256)) - 1) * (STM32_PAGE_SIZE / 256) + i) + updata_instance.W25Q64_blockNB * 64 * 4);
+                        }
+                    }
+                    else
+                    {
+                        STM32_WriteFlash(STM32_A_PAGE_STARTADD + (updata_instance.xmode_number / (STM32_PAGE_SIZE / 128) - 1) * 2048, (uint32_t *)updata_instance.arry, STM32_PAGE_SIZE);
+                    }
                 }
                 printfu1("\x06");
             }
@@ -125,8 +144,23 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
             printfu1("\x06");
             if((updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) != 0)
             {
-                STM32_WriteFlash(STM32_A_PAGE_STARTADD + ((updata_instance.xmode_number / (STM32_PAGE_SIZE / 128))) * 2048, (uint32_t *)updata_instance.arry, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128);
+                    if(bootloaderflag & OTA_FLASH_XMODEC_FLAG)
+                    {
+                        W25Q64_BufferWrite((updata_instance.xmode_number / (STM32_PAGE_SIZE / 256)) * 2048, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128, updata_instance.arry);
+                        bootloaderflag &= ~(OTA_FLASH_XMODEC_FLAG | OTA_XMODED_FLAG);
+                        ota_instacne.Firm_num[updata_instance.W25Q64_blockNB] = updata_instance.xmode_number * 128;
+                        AT24C02_WriteOTAInfo();
+                        printfu1("向外部FLASH第%d块编号下载程序, 烧录成功\r\n", updata_instance.W25Q64_blockNB);
+                        printfu1("\r\n进入bootloader命令行\r\n");
+                        bootloader_cmdInfo();
+                        return;
+                    }
+                    else
+                    {
+                        STM32_WriteFlash(STM32_A_PAGE_STARTADD + ((updata_instance.xmode_number / (STM32_PAGE_SIZE / 128))) * 2048, (uint32_t *)updata_instance.arry, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128);
+                    }
             }
+
             bootloaderflag &= ~OTA_XMODED_FLAG;
             printfu1("程序烧录完成,正在重启\r\n");
             NVIC_SystemReset(); 
@@ -159,6 +193,52 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
         {
             printfu1("版本号长度错误\r\n");
         }
+    }
+    else if(bootloaderflag & OTA_FLASH_FLAG)
+    {
+        if(1 == datalen)
+        {
+            if(data[0] > 0x30 && data[0] < 0x3A)
+            {
+                bootloaderflag |= OTA_XMODEC_FLAG | OTA_XMODED_FLAG | OTA_FLASH_XMODEC_FLAG;
+                updata_instance.W25Q64_blockNB = data[0] - 0x30;
+                updata_instance.xmode_number = 0;
+                updata_instance.xmode_timeout = 0;
+                ota_instacne.Firm_num[updata_instance.W25Q64_blockNB] = 0;
+                W25Q64_Erase64KB(updata_instance.W25Q64_blockNB);
+                printfu1("请通过Xmodem协议,向外部FLASH块第%d编号下载程序, 请使用bin格式文件\r\n",updata_instance.W25Q64_blockNB);
+                bootloaderflag &= ~OTA_FLASH_FLAG;
+            }
+            else
+            {
+                printfu1("输入的块编号错误\r\n");
+            }
+        }
+        else
+        {
+                printfu1("输入的块编号长度不对\r\n");
+        }
+    }
+    else if(bootloaderflag & OTA_FLASH_PROGRAMMING_FLAG)
+    {
+        if(datalen == 1)
+        {
+            if(data[0] > 0x30 && data[0] < 0x3A)
+            {
+                bootloaderflag &= ~OTA_FLASH_PROGRAMMING_FLAG;
+                bootloaderflag |= OTA_UPDATE_FLAG;
+                updata_instance.W25Q64_blockNB = data[0] - 0x30;
+            }
+            else
+            {
+                printfu1("输入的块编号错误\r\n");
+            }
+        }
+        else
+        {
+            printfu1("输入的块编号长度不对\r\n");
+        }
+
     }
     else
     {
