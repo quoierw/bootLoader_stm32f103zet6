@@ -3,6 +3,7 @@
 
 #include "spi.h"
 #define W25Q64_PAGESIZE 256
+#define W25Q64_BLOCKSIZE (64UL * 1024UL)
 void W25Q64_Init(void);
 
 void W25Q64_WaitBusy(void);

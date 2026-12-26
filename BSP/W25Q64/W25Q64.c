@@ -112,7 +112,7 @@ void W25Q64_BufferWrite(uint32_t reg, uint32_t numToWrite, uint8_t* data)
 
             while(numOfPage--)
             {
-                W25Q64_PageProgram1(data, count, reg);
+                W25Q64_PageProgram1(data, W25Q64_PAGESIZE, reg);
                 data += W25Q64_PAGESIZE;
                 reg += W25Q64_PAGESIZE;
             }
