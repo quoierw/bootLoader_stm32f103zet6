@@ -124,7 +124,7 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
                     {
                         for(i = 0; i < STM32_PAGE_SIZE / 256; i++)
                         {
-                            W25Q64_PageProgram(&updata_instance.arry[i * 256], 256,  (((updata_instance.xmode_number / (STM32_PAGE_SIZE / 256)) - 1) * (STM32_PAGE_SIZE / 256) + i) + updata_instance.W25Q64_blockNB * 64 * 4);
+                            W25Q64_PageProgram(&updata_instance.arry[i * 256], 256,  (((updata_instance.xmode_number / (STM32_PAGE_SIZE / 128)) - 1) * (STM32_PAGE_SIZE / 256) + i) + updata_instance.W25Q64_blockNB * 64 * 4);
                         }
                     }
                     else
@@ -146,7 +146,7 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
             {
                     if(bootloaderflag & OTA_FLASH_XMODEC_FLAG)
                     {
-                        W25Q64_BufferWrite((updata_instance.xmode_number / (STM32_PAGE_SIZE / 256)) * 2048, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128, updata_instance.arry);
+                        W25Q64_BufferWrite((updata_instance.xmode_number / (STM32_PAGE_SIZE / 128)) * 2048, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128, updata_instance.arry);
                         bootloaderflag &= ~(OTA_FLASH_XMODEC_FLAG | OTA_XMODED_FLAG);
                         ota_instacne.Firm_num[updata_instance.W25Q64_blockNB] = updata_instance.xmode_number * 128;
                         AT24C02_WriteOTAInfo();
@@ -160,7 +160,6 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
                         STM32_WriteFlash(STM32_A_PAGE_STARTADD + ((updata_instance.xmode_number / (STM32_PAGE_SIZE / 128))) * 2048, (uint32_t *)updata_instance.arry, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128);
                     }
             }
-
             bootloaderflag &= ~OTA_XMODED_FLAG;
             printfu1("程序烧录完成,正在重启\r\n");
             NVIC_SystemReset(); 
