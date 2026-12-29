@@ -146,7 +146,7 @@ void bootloader_switch(uint8_t *data, uint16_t datalen)
             {
                     if(bootloaderflag & OTA_FLASH_XMODEC_FLAG)
                     {
-                        W25Q64_BufferWrite((updata_instance.W25Q64_blockNB * 64UL * 1024UL + updata_instance.xmode_number / (STM32_PAGE_SIZE / 128)) * 2048, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128, updata_instance.arry);
+                        W25Q64_BufferWrite(updata_instance.W25Q64_blockNB * 64UL * 1024UL + (updata_instance.xmode_number / (STM32_PAGE_SIZE / 128)) * 2048, (updata_instance.xmode_number % (STM32_PAGE_SIZE / 128)) * 128, updata_instance.arry);
                         bootloaderflag &= ~(OTA_FLASH_XMODEC_FLAG | OTA_XMODED_FLAG);
                         ota_instacne.Firm_num[updata_instance.W25Q64_blockNB] = updata_instance.xmode_number * 128;
                         AT24C02_WriteOTAInfo();
